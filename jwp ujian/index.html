@@ -1,0 +1,32 @@
+<?php
+include '../koneksi.php';
+
+$no = 1;
+$data = mysqli_query($conn, "
+SELECT mahasiswa.*, prodi.nama_prodi 
+FROM mahasiswa 
+JOIN prodi ON mahasiswa.prodi_id = prodi.id
+");
+
+while ($d = mysqli_fetch_assoc($data)) {
+?>
+<tr>
+    <td><?= $no++ ?></td>
+    <td><?= $d['nim'] ?></td>
+    <td><?= $d['nama'] ?></td>
+    <td><?= $d['nama_prodi'] ?></td>
+    <td>
+        <!-- ✅ EDIT -->
+        <a href="edit.php?nim=<?= $d['nim'] ?>" class="btn btn-warning btn-sm">
+            Edit
+        </a>
+
+        <!-- ✅ HAPUS -->
+        <a href="hapus.php?nim=<?= $d['nim'] ?>" 
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('Yakin hapus?')">
+            Hapus
+        </a>
+    </td>
+</tr>
+<?php } ?>
